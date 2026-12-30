@@ -1,10 +1,10 @@
 # Seasonal
 
-Clips and records games on Windows 11. Keeps the last minute ready, saves it with one key, and trims it for Discord.
+Clips games on Windows 11. Keeps the last minute ready, saves it with one key, and trims it for Discord.
 
 **[Download Seasonal.exe](https://github.com/chazsleepy/seasonal-obs/releases/latest/download/Seasonal.exe)**
 
-Run it, pick a folder, done. It tells you when there is a new version. Windows may warn that the program is unknown, because it isn't signed: More info, then Run anyway.
+Run it, press the key you want to save clips with, done. It tells you when there is a new version. Windows may warn that the program is unknown, because it isn't signed: More info, then Run anyway.
 
 It needs the Microsoft Visual C++ Redistributable (x64) and offers the download if it's missing.
 
