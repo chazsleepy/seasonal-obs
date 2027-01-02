@@ -1,0 +1,28 @@
+# Publishes what was pushed to the branch "release": Seasonal.exe, latest.json and notes.md.
+# Running copies of Seasonal look at the newest release and offer it as an update.
+name: Release
+on:
+  push:
+    branches: [release]
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the files
+        run: |
+          set -euo pipefail
+          v=$(jq -er .version latest.json)
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [ "$(jq -er .url latest.json)" = "https://github.com/$GITHUB_REPOSITORY/releases/download/v$v/Seasonal.exe" ]
+          [ "$(jq -er .sha256 latest.json)" = "$(sha256sum Seasonal.exe | cut -d' ' -f1)" ]
+          [ "$(jq -er .size latest.json)" = "$(stat -c %s Seasonal.exe)" ]
+          echo "V=$v" >> "$GITHUB_ENV"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # A version that is already out is never replaced: this fails then.
+        run: gh release create "v$V" Seasonal.exe latest.json --target main --title "Seasonal $V" --notes-file notes.md --latest
